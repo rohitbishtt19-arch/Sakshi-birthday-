@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 22nd Birthday, Sakshi Jiii</title>
+  <style>
+    :root {
+      --bg: #fdf6f5;
+      --card: rgba(255, 255, 255, 0.88);
+      --ink: #2b1d22;
+      --muted: #6c555d;
+      --accent: #b84a62;
+      --border: rgba(184, 74, 98, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      min-height: 100vh;
+    }
+    #bg-photo-layer {
+      position: fixed;
+      inset: 0;
+      background: url("bg-puppies.jpg") center / cover no-repeat;
+      z-index: -2;
+    }
+    #bg-photo-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(253, 246, 245, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: -1;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      padding: 0.9rem 1rem;
+      background: rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2rem 1rem 6rem;
+      display: grid;
+      gap: 2.5rem;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+    }
+    h1, h2 { margin: 0 0 0.75rem; }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+    .countdown div {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem 0.5rem;
+    }
+    .countdown strong { display: block; font-size: 1.6rem; color: var(--accent); }
+    .polaroids {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+    .polaroid {
+      background: #fff;
+      padding: 0.65rem 0.65rem 1.1rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      background: #f3e4e7;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+    }
+    .flip-card {
+      perspective: 900px;
+      height: 150px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flip-back { transform: rotateY(180deg); background: #fff5f7; }
+    .quiz-q { margin-bottom: 1rem; }
+    .quiz-q button {
+      margin: 0.35rem 0.35rem 0 0;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .quiz-q button.selected { background: var(--accent); color: #fff; }
+    .floating-bar {
+      position: fixed;
+      bottom: 1rem;
+      left: 1rem;
+      right: 1rem;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .floating-bar button {
+      pointer-events: auto;
+      border: none;
+      border-radius: 999px;
+      padding: 0.75rem 1.15rem;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(184, 74, 98, 0.3);
+    }
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      max-width: 420px;
+      width: calc(100% - 2rem);
+    }
+    dialog label { display: block; margin: 0.75rem 0 0.25rem; font-weight: 600; }
+    dialog input { width: 100%; }
+  </style>
+</head>
+<body>
+  <div id="bg-photo-layer"></div>
+  <div id="bg-photo-overlay"></div>
+
+  <nav>
+    <a href="#letter">Letter</a>
+    <a href="#memories">Memories</a>
+    <a href="#reasons">8 Cards</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+
+  <main>
+    <section>
+      <h1 id="hero-title">Happy 22nd Birthday, Sakshi Jiii</h1>
+      <p id="hero-sub">Counting down to December 21, 2026.</p>
+      <div class="countdown" id="countdown">
+        <div><strong id="cd-days">0</strong><span>Days</span></div>
+        <div><strong id="cd-hours">0</strong><span>Hours</span></div>
+        <div><strong id="cd-mins">0</strong><span>Minutes</span></div>
+        <div><strong id="cd-secs">0</strong><span>Seconds</span></div>
+      </div>
+    </section>
+
+    <section id="letter">
+      <h2>A Little Letter</h2>
+      <p id="letter-body">
+        Happy 22nd, Sakshi Jiii. Every chapter with you—from old photos to new evenings—has its own quiet magic.
+      </p>
+    </section>
+
+    <section id="memories">
+      <h2>Memory Timeline</h2>
+      <div class="polaroids" id="polaroid-grid"></div>
+    </section>
+
+    <section id="reasons">
+      <h2>8 Little Cards</h2>
+      <div class="cards" id="flip-grid"></div>
+    </section>
+
+    <section id="quiz">
+      <h2>Quick Trivia</h2>
+      <div id="quiz-box"></div>
+      <p id="quiz-result"></p>
+    </section>
+  </main>
+
+  <audio id="bg-music" loop src="bg-music.mp3"></audio>
+
+  <div class="floating-bar">
+    <button id="music-btn" type="button">Play Music</button>
+    <button id="custom-btn" type="button">Customize</button>
+  </div>
+
+  <dialog id="custom-dialog">
+    <h3>Live Preview Controls</h3>
+    <label for="bg-upload">Background Photo</label>
+    <input id="bg-upload" type="file" accept="image/*" />
+    <label for="audio-upload">Background Song</label>
+    <input id="audio-upload" type="file" accept="audio/*" />
+    <div style="margin-top:1.25rem;display:flex;gap:0.5rem;justify-content:flex-end;">
+      <button id="close-dialog" type="button">Done</button>
+    </div>
+  </dialog>
+
+  <script>
+    const BIRTHDAY_CONFIG = {
+      name: "Sakshi Jiii",
+      age: 22,
+      targetIso: "2026-12-21T00:00:00+05:30",
+      bgPhotoUrl: "bg-puppies.jpg",
+      bgMusicUrl: "bg-music.mp3",
+      photos: [
+        { src: "photo1.jpg", caption: "01 · Childhood" },
+        { src: "photo2.jpg", caption: "02 · Throwback" },
+        { src: "photo3.jpg", caption: "03 · Classic" },
+        { src: "photo4.jpg", caption: "04 · Mirror" },
+        { src: "photo5.jpg", caption: "05 · Evening" }
+      ],
+      cards: [
+        ["01", "Your Smile", "Changes the room instantly."],
+        ["02", "Stories", "Never a dull moment."],
+        ["03", "Style", "Effortless every single time."],
+        ["04", "Warmth", "Easy to be around."],
+        ["05", "Humor", "Always catches me off guard."],
+        ["06", "Moments", "Worth keeping forever."],
+        ["07", "Your Drinking Capacity", "Undefeated champion status."],
+        ["08", "Year 22", "Wishing you the best one yet."]
+      ],
+      quiz: [
+        { q: "Milestone birthday?", options: ["21st", "22nd", "23rd"], answer: 1 },
+        { q: "Birthday date?", options: ["Dec 19", "Dec 21", "Dec 25"], answer: 1 },
+        { q: "Undefeated card #07?", options: ["Sleep", "Your Drinking Capacity", "Punctuality"], answer: 1 }
+      ]
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const bgLayer = document.getElementById("bg-photo-layer");
+      const audio = document.getElementById("bg-music");
+      bgLayer.style.backgroundImage = `url("${BIRTHDAY_CONFIG.bgPhotoUrl}")`;
+      audio.src = BIRTHDAY_CONFIG.bgMusicUrl;
+
+      const polaroidGrid = document.getElementById("polaroid-grid");
+      BIRTHDAY_CONFIG.photos.forEach((p) => {
+        const fig = document.createElement("figure");
+        fig.className = "polaroid";
+        fig.innerHTML = `<img src="${p.src}" alt="${p.caption}" /><figcaption>${p.caption}</figcaption>`;
+        polaroidGrid.appendChild(fig);
+      });
+
+      const flipGrid = document.getElementById("flip-grid");
+      BIRTHDAY_CONFIG.cards.forEach(([num, title, note]) => {
+        const card = document.createElement("div");
+        card.className = "flip-card";
+        card.innerHTML = `<div class="flip-inner"><div class="flip-face"><small>${num}</small><strong>${title}</strong></div><div class="flip-face flip-back"><p>${note}</p></div></div>`;
+        card.addEventListener("click", () => card.classList.toggle("flipped"));
+        flipGrid.appendChild(card);
+      });
+
+      const quizBox = document.getElementById("quiz-box");
+      const picks = new Array(BIRTHDAY_CONFIG.quiz.length).fill(null);
+      BIRTHDAY_CONFIG.quiz.forEach((item, qi) => {
+        const wrap = document.createElement("div");
+        wrap.className = "quiz-q";
+        wrap.innerHTML = `<div><strong>${qi + 1}. ${item.q}</strong></div>`;
+        item.options.forEach((opt, oi) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = opt;
+          btn.addEventListener("click", () => {
+            picks[qi] = oi;
+            wrap.querySelectorAll("button").forEach((b, idx) => b.classList.toggle("selected", idx === oi));
+            const score = picks.reduce((acc, val, i) => acc + (val === BIRTHDAY_CONFIG.quiz[i].answer ? 1 : 0), 0);
+            document.getElementById("quiz-result").textContent = `Score: ${score} / ${BIRTHDAY_CONFIG.quiz.length}`;
+          });
+          wrap.appendChild(btn);
+        });
+        quizBox.appendChild(wrap);
+      });
+
+      const target = new Date(BIRTHDAY_CONFIG.targetIso).getTime();
+      const tick = () => {
+        const diff = Math.max(0, target - Date.now());
+        document.getElementById("cd-days").textContent = Math.floor(diff / 86400000);
+        document.getElementById("cd-hours").textContent = Math.floor((diff % 86400000) / 3600000);
+        document.getElementById("cd-mins").textContent = Math.floor((diff % 3600000) / 60000);
+        document.getElementById("cd-secs").textContent = Math.floor((diff % 60000) / 1000);
+      };
+      tick();
+      setInterval(tick, 1000);
+
+      const musicBtn = document.getElementById("music-btn");
+      musicBtn.addEventListener("click", async () => {
+        if (audio.paused) {
+          await audio.play().catch(() => {});
+          musicBtn.textContent = "Pause Music";
+        } else {
+          audio.pause();
+          musicBtn.textContent = "Play Music";
+        }
+      });
+
+      const dialog = document.getElementById("custom-dialog");
+      document.getElementById("custom-btn").addEventListener("click", () => dialog.showModal());
+      document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
+      document.getElementById("bg-upload").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (file) bgLayer.style.backgroundImage = `url("${URL.createObjectURL(file)}")`;
+      });
+      document.getElementById("audio-upload").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (file) {
+          audio.src = URL.createObjectURL(file);
+          audio.play().catch(() => {});
+          musicBtn.textContent = "Pause Music";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
